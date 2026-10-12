@@ -67,12 +67,13 @@ For each enabled pairing:
 
 Provider reality verified against nixpkgs + the public registry:
 
-| Service      | Provider                          | Source                                                  | Status                                                                                                                                                                                                                                                          |
-| ------------ | --------------------------------- | ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Forgejo**  | `forgejo` (svalabs/forgejo 1.5.0) | vendored in `services/forgejo/pkg.nix` (not in nixpkgs) | **Implemented — the reference pairing.** Dedicated Forgejo provider on the Forgejo Go SDK, tracking Forgejo's API as it diverges from Gitea (hard fork since 2024). Chosen over the in-nixpkgs `gitea` provider. Vendored via `terraform-providers.mkProvider`. |
-| **Grafana**  | `grafana` (4.36.0)                | `pkgs.terraform-providers.grafana`                      | Designed, not yet built. In-nixpkgs provider.                                                                                                                                                                                                                   |
-| **Keycloak** | `keycloak` (5.10.0)               | `pkgs.terraform-providers.keycloak_keycloak`            | **Implemented.** All 111 provider resources modelled, proven by six VM tests. Full admin REST API (realms/clients/roles/scopes). Heavy JVM service — VM tests need extra memory and a generous readiness wait.                                                  |
-| **lldap**    | `lldap` (tasansga/lldap 0.4.4)    | `pkgs.terraform-providers.tasansga_lldap`               | **Implemented.** All 9 provider resources modelled. The provider logs in as lldap's own admin user (`ldap_user_dn`, `ldap_user_pass_file`). It uses the GraphQL API, and LDAP only to set passwords.                                                            |
+| Service        | Provider                                  | Source                                                  | Status                                                                                                                                                                                                                                                          |
+| -------------- | ----------------------------------------- | ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Forgejo**    | `forgejo` (svalabs/forgejo 1.5.0)         | vendored in `services/forgejo/pkg.nix` (not in nixpkgs) | **Implemented — the reference pairing.** Dedicated Forgejo provider on the Forgejo Go SDK, tracking Forgejo's API as it diverges from Gitea (hard fork since 2024). Chosen over the in-nixpkgs `gitea` provider. Vendored via `terraform-providers.mkProvider`. |
+| **Grafana**    | `grafana` (4.36.0)                        | `pkgs.terraform-providers.grafana`                      | Designed, not yet built. In-nixpkgs provider.                                                                                                                                                                                                                   |
+| **Keycloak**   | `keycloak` (5.10.0)                       | `pkgs.terraform-providers.keycloak_keycloak`            | **Implemented.** All 111 provider resources modelled, proven by six VM tests. Full admin REST API (realms/clients/roles/scopes). Heavy JVM service — VM tests need extra memory and a generous readiness wait.                                                  |
+| **lldap**      | `lldap` (tasansga/lldap 0.4.4)            | `pkgs.terraform-providers.tasansga_lldap`               | **Implemented.** All 9 provider resources modelled. The provider logs in as lldap's own admin user (`ldap_user_dn`, `ldap_user_pass_file`). It uses the GraphQL API, and LDAP only to set passwords.                                                            |
+| **PostgreSQL** | `postgresql` (cyrilgdn/postgresql 1.27.0) | `pkgs.terraform-providers.cyrilgdn_postgresql`          | **Implemented.** All 15 provider resources modelled. The provider logs in over TCP as a superuser role that the module makes (`declarative_postgresql`), with a password that a oneshot generates.                                                              |
 
 ## Repository layout
 
@@ -102,6 +103,7 @@ services/                   # one directory per service<->provider pairing
     README.md               # per-pairing usage docs
   keycloak/                 # the Keycloak <-> keycloak/keycloak pairing; same layout, no pkg.nix (provider is in nixpkgs)
   lldap/                    # the lldap <-> tasansga/lldap pairing; same layout, no pkg.nix (provider is in nixpkgs)
+  postgresql/               # the PostgreSQL <-> cyrilgdn/postgresql pairing; same layout, no pkg.nix (provider is in nixpkgs)
 ```
 
 ## Provider implementation contract
