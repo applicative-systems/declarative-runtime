@@ -291,10 +291,24 @@
             "type": "string"
           },
           "password": {
-            "description": "Password for the user. Note that the provider cannot read the password from LLDAP, so if this value is not set, the password attribute will be entirely ignored by the provider",
+            "description": "Password for the user. Note that the provider cannot read the password from LLDAP, so if this value is not set, the password attribute will be entirely ignored by the provider.",
             "description_kind": "plain",
             "optional": true,
             "sensitive": true,
+            "type": "string"
+          },
+          "password_wo": {
+            "description": "Sets the password for the user without storing it in the state file. Must be used together with `password_wo_version`. Conflicts with `password`.",
+            "description_kind": "plain",
+            "optional": true,
+            "sensitive": true,
+            "type": "string",
+            "write_only": true
+          },
+          "password_wo_version": {
+            "description": "Prevents applies from updating the user password on every apply unless the value changes. This version string should be updated whenever you want to change the password specified in password_wo. Must be used together with password_wo. Conflicts with password.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "username": {
@@ -440,5 +454,5 @@
     }
   },
   "source": "tasansga/lldap",
-  "version": "0.4.5"
+  "version": "0.5.0"
 }

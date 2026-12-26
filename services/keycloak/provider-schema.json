@@ -49,9 +49,17 @@
             "type": "string"
           },
           "realm": {
+            "computed": true,
             "description": "Realm Name",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "user_attribute": {
@@ -125,9 +133,17 @@
             "type": "string"
           },
           "realm": {
+            "computed": true,
             "description": "Realm Name",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "role": {
@@ -186,8 +202,16 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "registration_flow": {
@@ -234,8 +258,16 @@
             "type": "number"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "requirement": {
@@ -276,8 +308,72 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          }
+        },
+        "description_kind": "plain"
+      },
+      "version": 0
+    },
+    "keycloak_authentication_execution_requirement": {
+      "block": {
+        "attributes": {
+          "authenticator": {
+            "description": "The authenticator of the existing execution to manage.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "id": {
+            "computed": true,
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "original_requirement": {
+            "computed": true,
+            "description": "The requirement from before Terraform managed it. Destroying the resource restores it.",
+            "description_kind": "plain",
+            "type": "string"
+          },
+          "parent_flow_alias": {
+            "description": "The alias of the flow or subflow that directly contains the execution or subflow.",
             "description_kind": "plain",
             "required": true,
+            "type": "string"
+          },
+          "realm_id": {
+            "computed": true,
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "requirement": {
+            "description_kind": "plain",
+            "required": true,
+            "type": "string"
+          },
+          "subflow_alias": {
+            "description": "The alias of the existing subflow to manage.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -317,8 +413,16 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -367,11 +471,67 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "requirement": {
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          }
+        },
+        "description_kind": "plain"
+      },
+      "version": 0
+    },
+    "keycloak_client_scope_assignments": {
+      "block": {
+        "attributes": {
+          "client_id": {
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "default_scopes": {
+            "description_kind": "plain",
+            "required": true,
+            "type": [
+              "set",
+              "string"
+            ]
+          },
+          "id": {
+            "computed": true,
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "optional_scopes": {
+            "description_kind": "plain",
+            "required": true,
+            "type": [
+              "set",
+              "string"
+            ]
+          },
+          "realm_id": {
+            "computed": true,
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
             "description_kind": "plain",
             "optional": true,
             "type": "string"
@@ -417,9 +577,17 @@
             "type": "string"
           },
           "realm": {
+            "computed": true,
             "description": "Realm Name",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -495,9 +663,17 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description": "The realm (name) this provider will provide user federation for.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -523,8 +699,16 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -551,8 +735,16 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -598,8 +790,16 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "resource_server_id": {
@@ -665,9 +865,17 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description": "The realm id where the associated client or client scope exists.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -699,9 +907,17 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description": "The realm id where the associated client or client scope exists.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "role_id": {
@@ -765,9 +981,17 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description": "The realm id where the associated client or client scope exists.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -797,9 +1021,17 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description": "The realm id where the associated client or client scope exists.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "role_id": {
@@ -856,8 +1088,16 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -923,8 +1163,16 @@
             ]
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "scopes": {
@@ -962,9 +1210,22 @@
               "string"
             ]
           },
-          "realm_id": {
+          "organization_id": {
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_id": {
+            "computed": true,
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -997,9 +1258,22 @@
             "optional": true,
             "type": "string"
           },
-          "realm_id": {
+          "organization_id": {
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_id": {
+            "computed": true,
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -1163,9 +1437,22 @@
             "optional": true,
             "type": "string"
           },
-          "realm_id": {
+          "organization_id": {
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_id": {
+            "computed": true,
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "role_ids": {
@@ -1223,9 +1510,17 @@
             "type": "string"
           },
           "realm": {
+            "computed": true,
             "description": "Realm Name",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "user_session": {
@@ -1273,9 +1568,17 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description": "The realm in which the ldap user federation provider exists.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -1319,9 +1622,17 @@
             "type": "string"
           },
           "realm": {
+            "computed": true,
             "description": "Realm Name",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -1359,9 +1670,17 @@
             "type": "string"
           },
           "realm": {
+            "computed": true,
             "description": "Realm Name",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "role": {
@@ -1429,8 +1748,16 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -1452,6 +1779,12 @@
             "description_kind": "plain",
             "required": true,
             "type": "string"
+          },
+          "allow_admin_role_mapping": {
+            "description": "Allow identity provider mappers to grant administrative roles, either directly or through group membership. Requires Keycloak 26.8 or later, and the manage-realm permission to enable.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "bool"
           },
           "authenticate_by_default": {
             "description": "Enable/disable authenticate users by default.",
@@ -1550,9 +1883,17 @@
             "type": "string"
           },
           "realm": {
+            "computed": true,
             "description": "Realm Name",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "store_token": {
@@ -1620,9 +1961,17 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description": "The realm in which the ldap user federation provider exists.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -1662,9 +2011,17 @@
             "type": "bool"
           },
           "realm_id": {
+            "computed": true,
             "description": "The realm in which the ldap user federation provider exists.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "write_only": {
@@ -1776,9 +2133,17 @@
             "type": "bool"
           },
           "realm_id": {
+            "computed": true,
             "description": "The realm in which the ldap user federation provider exists.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "user_roles_retrieve_strategy": {
@@ -1825,9 +2190,17 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description": "The realm in which the ldap user federation provider exists.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -1863,9 +2236,17 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description": "The realm in which the ldap user federation provider exists.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -1895,9 +2276,17 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description": "The realm in which the ldap user federation provider exists.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "role": {
@@ -1933,9 +2322,17 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description": "The realm in which the ldap user federation provider exists.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -1946,6 +2343,12 @@
     "keycloak_ldap_msad_user_account_control_mapper": {
       "block": {
         "attributes": {
+          "always_read_enabled_value_from_ldap": {
+            "description": "When true, the enabled/disabled state of the user is always read from the userAccountControl attribute in MSAD.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "bool"
+          },
           "id": {
             "computed": true,
             "description_kind": "plain",
@@ -1970,9 +2373,17 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description": "The realm in which the ldap user federation provider exists.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -2037,9 +2448,17 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description": "The realm in which the ldap user federation provider exists.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "role_name_ldap_attribute": {
@@ -2139,9 +2558,17 @@
             "type": "bool"
           },
           "realm_id": {
+            "computed": true,
             "description": "The realm in which the ldap user federation provider exists.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "user_model_attribute": {
@@ -2301,9 +2728,23 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description": "The realm this provider will provide user federation for.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "referral": {
+            "description": "Specifies if LDAP referrals should be followed or ignored. Please note that enabling referrals can slow down authentication as it allows the LDAP server to decide which other LDAP servers to use. This could potentially include untrusted servers.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "relative_create_dn": {
@@ -2488,6 +2929,12 @@
             "optional": true,
             "type": "string"
           },
+          "allow_admin_role_mapping": {
+            "description": "Allow identity provider mappers to grant administrative roles, either directly or through group membership. Requires Keycloak 26.8 or later, and the manage-realm permission to enable.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "bool"
+          },
           "authenticate_by_default": {
             "description": "Enable/disable authenticate users by default.",
             "description_kind": "plain",
@@ -2503,8 +2950,22 @@
           "client_secret": {
             "description": "The client secret registered with the Facebook identity provider.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
             "sensitive": true,
+            "type": "string"
+          },
+          "client_secret_wo": {
+            "description": "Client Secret as write-only argument",
+            "description_kind": "plain",
+            "optional": true,
+            "sensitive": true,
+            "type": "string",
+            "write_only": true
+          },
+          "client_secret_wo_version": {
+            "description": "Version of the Client secret write-only argument",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "default_scopes": {
@@ -2611,9 +3072,17 @@
             "type": "string"
           },
           "realm": {
+            "computed": true,
             "description": "Realm Name",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "store_token": {
@@ -2655,6 +3124,12 @@
             "optional": true,
             "type": "string"
           },
+          "allow_admin_role_mapping": {
+            "description": "Allow identity provider mappers to grant administrative roles, either directly or through group membership. Requires Keycloak 26.8 or later, and the manage-realm permission to enable.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "bool"
+          },
           "api_url": {
             "description": "API URL for the GitHub instance, defaults to https://api.github.com",
             "description_kind": "plain",
@@ -2682,8 +3157,22 @@
           "client_secret": {
             "description": "Client Secret.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
             "sensitive": true,
+            "type": "string"
+          },
+          "client_secret_wo": {
+            "description": "Client Secret as write-only argument",
+            "description_kind": "plain",
+            "optional": true,
+            "sensitive": true,
+            "type": "string",
+            "write_only": true
+          },
+          "client_secret_wo_version": {
+            "description": "Version of the Client secret write-only argument",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "default_scopes": {
@@ -2784,9 +3273,17 @@
             "type": "string"
           },
           "realm": {
+            "computed": true,
             "description": "Realm Name",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "store_token": {
@@ -2834,6 +3331,12 @@
             "optional": true,
             "type": "string"
           },
+          "allow_admin_role_mapping": {
+            "description": "Allow identity provider mappers to grant administrative roles, either directly or through group membership. Requires Keycloak 26.8 or later, and the manage-realm permission to enable.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "bool"
+          },
           "authenticate_by_default": {
             "description": "Enable/disable authenticate users by default.",
             "description_kind": "plain",
@@ -2849,8 +3352,22 @@
           "client_secret": {
             "description": "Client Secret.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
             "sensitive": true,
+            "type": "string"
+          },
+          "client_secret_wo": {
+            "description": "Client Secret as write-only argument",
+            "description_kind": "plain",
+            "optional": true,
+            "sensitive": true,
+            "type": "string",
+            "write_only": true
+          },
+          "client_secret_wo_version": {
+            "description": "Version of the Client secret write-only argument",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "default_scopes": {
@@ -2963,9 +3480,17 @@
             "type": "string"
           },
           "realm": {
+            "computed": true,
             "description": "Realm Name",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "request_refresh_token": {
@@ -3024,6 +3549,12 @@
             "required": true,
             "type": "string"
           },
+          "allow_admin_role_mapping": {
+            "description": "Allow identity provider mappers to grant administrative roles, either directly or through group membership. Requires Keycloak 26.8 or later, and the manage-realm permission to enable.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "bool"
+          },
           "authenticate_by_default": {
             "description": "Enable/disable authenticate users by default.",
             "description_kind": "plain",
@@ -3031,9 +3562,9 @@
             "type": "bool"
           },
           "authorization_url": {
-            "description": "OIDC authorization URL.",
+            "description": "OIDC authorization URL. Required for the provider ids oidc and keycloak-oidc.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
             "type": "string"
           },
           "backchannel_supported": {
@@ -3197,9 +3728,17 @@
             "type": "string"
           },
           "realm": {
+            "computed": true,
             "description": "Realm Name",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "store_token": {
@@ -3215,9 +3754,9 @@
             "type": "string"
           },
           "token_url": {
-            "description": "Token URL.",
+            "description": "Token URL. Required for the provider ids oidc and keycloak-oidc.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
             "type": "string"
           },
           "trust_email": {
@@ -3271,6 +3810,12 @@
             "optional": true,
             "type": "string"
           },
+          "allow_admin_role_mapping": {
+            "description": "Allow identity provider mappers to grant administrative roles, either directly or through group membership. Requires Keycloak 26.8 or later, and the manage-realm permission to enable.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "bool"
+          },
           "authenticate_by_default": {
             "description": "Enable/disable authenticate users by default.",
             "description_kind": "plain",
@@ -3286,8 +3831,22 @@
           "client_secret": {
             "description": "Client Secret.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
             "sensitive": true,
+            "type": "string"
+          },
+          "client_secret_wo": {
+            "description": "Client Secret as write-only argument",
+            "description_kind": "plain",
+            "optional": true,
+            "sensitive": true,
+            "type": "string",
+            "write_only": true
+          },
+          "client_secret_wo_version": {
+            "description": "Version of the Client secret write-only argument",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "default_scopes": {
@@ -3394,9 +3953,17 @@
             "type": "string"
           },
           "realm": {
+            "computed": true,
             "description": "Realm Name",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "store_token": {
@@ -3444,6 +4011,12 @@
             "optional": true,
             "type": "string"
           },
+          "allow_admin_role_mapping": {
+            "description": "Allow identity provider mappers to grant administrative roles, either directly or through group membership. Requires Keycloak 26.8 or later, and the manage-realm permission to enable.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "bool"
+          },
           "authenticate_by_default": {
             "description": "Enable/disable authenticate users by default.",
             "description_kind": "plain",
@@ -3465,8 +4038,22 @@
           "client_secret": {
             "description": "Client Secret.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
             "sensitive": true,
+            "type": "string"
+          },
+          "client_secret_wo": {
+            "description": "Client Secret as write-only argument",
+            "description_kind": "plain",
+            "optional": true,
+            "sensitive": true,
+            "type": "string",
+            "write_only": true
+          },
+          "client_secret_wo_version": {
+            "description": "Version of the Client secret write-only argument",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "default_scopes": {
@@ -3561,9 +4148,17 @@
             "type": "string"
           },
           "realm": {
+            "computed": true,
             "description": "Realm Name",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "store_token": {
@@ -3647,9 +4242,17 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description": "The realm id where the associated client or client scope exists.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -3685,9 +4288,17 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description": "The realm id where the associated client or client scope exists.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -3935,8 +4546,16 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "require_dpop_bound_tokens": {
@@ -4127,8 +4746,16 @@
             ]
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "scopes": {
@@ -4182,8 +4809,16 @@
             ]
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "resource_server_id": {
@@ -4226,8 +4861,16 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "resource_server_id": {
@@ -4294,8 +4937,16 @@
             ]
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "resource_server_id": {
@@ -4372,8 +5023,16 @@
             "type": "bool"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "resource_server_id": {
@@ -4432,8 +5091,16 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "resource_server_id": {
@@ -4484,8 +5151,16 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "resource_server_id": {
@@ -4521,11 +5196,21 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
+        "deprecated": true,
+        "deprecation_message": "please use keycloak_client_scope_assignments instead; see its documentation for migration instructions",
         "description_kind": "plain"
       },
       "version": 0
@@ -4565,8 +5250,16 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "resource_server_id": {
@@ -4640,8 +5333,16 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "resource_server_id": {
@@ -4682,11 +5383,21 @@
             ]
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
+        "deprecated": true,
+        "deprecation_message": "please use keycloak_client_scope_assignments instead; see its documentation for migration instructions",
         "description_kind": "plain"
       },
       "version": 0
@@ -4717,8 +5428,16 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -4952,8 +5671,16 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "resource_server_id": {
@@ -5011,8 +5738,16 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "resource_server_id": {
@@ -5064,6 +5799,12 @@
             "optional": true,
             "type": "string"
           },
+          "display_on_consent_screen": {
+            "computed": true,
+            "description_kind": "plain",
+            "optional": true,
+            "type": "bool"
+          },
           "extra_config": {
             "description_kind": "plain",
             "optional": true,
@@ -5099,8 +5840,16 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -5118,8 +5867,16 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "role": {
@@ -5152,8 +5909,16 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "role": {
@@ -5251,8 +6016,16 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "resource_server_id": {
@@ -5305,8 +6078,16 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "resource_server_id": {
@@ -5370,9 +6151,17 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description": "The realm id where the associated client or client scope exists.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -5438,9 +6227,17 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description": "The realm id where the associated client or client scope exists.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -5510,9 +6307,17 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description": "The realm id where the associated client or client scope exists.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -5548,9 +6353,17 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description": "The realm id where the associated client or client scope exists.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "role_id": {
@@ -5603,9 +6416,17 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description": "The realm id where the associated client or client scope exists.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -5688,9 +6509,17 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description": "The realm id where the associated client or client scope exists.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "user_attribute": {
@@ -5778,9 +6607,17 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description": "The realm id where the associated client or client scope exists.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -5845,9 +6682,17 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description": "The realm id where the associated client or client scope exists.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "user_property": {
@@ -5929,9 +6774,17 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description": "The realm id where the associated client or client scope exists.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "realm_role_prefix": {
@@ -6008,9 +6861,17 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description": "The realm id where the associated client or client scope exists.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "session_note": {
@@ -6067,9 +6928,17 @@
             "type": "string"
           },
           "realm": {
+            "computed": true,
             "description": "Realm ID.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "redirect_url": {
@@ -6103,6 +6972,89 @@
       },
       "version": 0
     },
+    "keycloak_organization_admin_permissions": {
+      "block": {
+        "attributes": {
+          "authorization_resource_server_id": {
+            "computed": true,
+            "description": "Resource server id of the admin-permissions client on which this permission is managed",
+            "description_kind": "plain",
+            "type": "string"
+          },
+          "decision_strategy": {
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "description": {
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "enabled": {
+            "computed": true,
+            "description_kind": "plain",
+            "type": "bool"
+          },
+          "id": {
+            "computed": true,
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "name": {
+            "description_kind": "plain",
+            "required": true,
+            "type": "string"
+          },
+          "organization_ids": {
+            "description": "Organization UUIDs this permission applies to. Leave empty to target all organizations in the realm.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": [
+              "set",
+              "string"
+            ]
+          },
+          "permission_id": {
+            "computed": true,
+            "description_kind": "plain",
+            "type": "string"
+          },
+          "policies": {
+            "description_kind": "plain",
+            "optional": true,
+            "type": [
+              "set",
+              "string"
+            ]
+          },
+          "realm_id": {
+            "computed": true,
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "scopes": {
+            "description_kind": "plain",
+            "required": true,
+            "type": [
+              "set",
+              "string"
+            ]
+          }
+        },
+        "description_kind": "plain"
+      },
+      "version": 0
+    },
     "keycloak_organization_memberships": {
       "block": {
         "attributes": {
@@ -6128,9 +7080,17 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description": "The realm this organization exists in.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -6233,6 +7193,8 @@
             "type": "string"
           },
           "default_default_client_scopes": {
+            "deprecated": true,
+            "deprecation_message": "Use the resource `keycloak_client_scope_assignments` instead.",
             "description_kind": "plain",
             "optional": true,
             "type": [
@@ -6241,6 +7203,8 @@
             ]
           },
           "default_optional_client_scopes": {
+            "deprecated": true,
+            "deprecation_message": "Use the resource `keycloak_client_scope_assignments` instead.",
             "description_kind": "plain",
             "optional": true,
             "type": [
@@ -6715,8 +7679,22 @@
                     "attributes": {
                       "password": {
                         "description_kind": "plain",
-                        "required": true,
+                        "optional": true,
                         "sensitive": true,
+                        "type": "string"
+                      },
+                      "password_wo": {
+                        "description": "The SMTP server password as a write-only argument",
+                        "description_kind": "plain",
+                        "optional": true,
+                        "sensitive": true,
+                        "type": "string",
+                        "write_only": true
+                      },
+                      "password_wo_version": {
+                        "description": "Change this value to update the SMTP server write-only password",
+                        "description_kind": "plain",
+                        "optional": true,
                         "type": "string"
                       },
                       "username": {
@@ -6852,6 +7830,16 @@
                     "string"
                   ]
                 },
+                "signature_algorithms_ordered": {
+                  "computed": true,
+                  "description": "Signature algorithms in preference order. Conflicts with signature_algorithms.",
+                  "description_kind": "plain",
+                  "optional": true,
+                  "type": [
+                    "list",
+                    "string"
+                  ]
+                },
                 "user_verification_requirement": {
                   "description": "Either required, preferred or discouraged",
                   "description_kind": "plain",
@@ -6939,6 +7927,16 @@
                     "string"
                   ]
                 },
+                "signature_algorithms_ordered": {
+                  "computed": true,
+                  "description": "Signature algorithms in preference order. Conflicts with signature_algorithms.",
+                  "description_kind": "plain",
+                  "optional": true,
+                  "type": [
+                    "list",
+                    "string"
+                  ]
+                },
                 "user_verification_requirement": {
                   "description": "Either required, preferred or discouraged",
                   "description_kind": "plain",
@@ -6976,8 +7974,16 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -7041,8 +8047,16 @@
             ]
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -7104,8 +8118,16 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "sub_type": {
@@ -7137,11 +8159,21 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
+        "deprecated": true,
+        "deprecation_message": "please use keycloak_client_scope_assignments instead; see its documentation for migration instructions",
         "description_kind": "plain"
       },
       "version": 0
@@ -7192,8 +8224,16 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -7235,8 +8275,16 @@
             "type": "number"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "secret_size": {
@@ -7244,6 +8292,119 @@
             "description_kind": "plain",
             "optional": true,
             "type": "number"
+          }
+        },
+        "description_kind": "plain"
+      },
+      "version": 0
+    },
+    "keycloak_realm_keystore_custom": {
+      "block": {
+        "attributes": {
+          "config": {
+            "computed": true,
+            "description": "Config of the key provider. Only keys that the key provider declares as config properties are allowed.",
+            "description_kind": "plain",
+            "optional": true,
+            "sensitive": true,
+            "type": [
+              "map",
+              "string"
+            ]
+          },
+          "id": {
+            "computed": true,
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Display name of provider when linked in admin console.",
+            "description_kind": "plain",
+            "required": true,
+            "type": "string"
+          },
+          "provider_id": {
+            "description": "The id of the key provider, as returned by the `getId` implementation of its `KeyProviderFactory`.",
+            "description_kind": "plain",
+            "required": true,
+            "type": "string"
+          },
+          "realm_id": {
+            "computed": true,
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          }
+        },
+        "description_kind": "plain"
+      },
+      "version": 0
+    },
+    "keycloak_realm_keystore_ecdh_generated": {
+      "block": {
+        "attributes": {
+          "active": {
+            "description": "Set if the keys can be used for encryption",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "bool"
+          },
+          "algorithm": {
+            "description": "Algorithm for processing the Content Encryption Key",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "elliptic_curve_key": {
+            "description": "Elliptic Curve used in ECDH",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "enabled": {
+            "description": "Set if the keys are enabled",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "bool"
+          },
+          "id": {
+            "computed": true,
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Display name of provider when linked in admin console.",
+            "description_kind": "plain",
+            "required": true,
+            "type": "string"
+          },
+          "priority": {
+            "description": "Priority for the provider",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "number"
+          },
+          "realm_id": {
+            "computed": true,
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "string"
           }
         },
         "description_kind": "plain"
@@ -7290,8 +8451,16 @@
             "type": "number"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -7339,8 +8508,16 @@
             "type": "number"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "secret_size": {
@@ -7431,8 +8608,16 @@
             "type": "number"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -7535,8 +8720,16 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -7590,8 +8783,16 @@
             "type": "number"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -7645,8 +8846,16 @@
             "type": "number"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -7670,9 +8879,17 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description": "The realm in which the texts exists.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "texts": {
@@ -7708,11 +8925,21 @@
             ]
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
+        "deprecated": true,
+        "deprecation_message": "please use keycloak_client_scope_assignments instead; see its documentation for migration instructions",
         "description_kind": "plain"
       },
       "version": 0
@@ -7727,8 +8954,16 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "unmanaged_attribute_policy": {
@@ -7931,8 +9166,16 @@
             "type": "number"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -7989,8 +9232,16 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -8047,8 +9298,16 @@
             ]
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "role_ids": {
@@ -8247,8 +9506,16 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "root_url": {
@@ -8361,11 +9628,21 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
+        "deprecated": true,
+        "deprecation_message": "please use keycloak_client_scope_assignments instead; see its documentation for migration instructions",
         "description_kind": "plain"
       },
       "version": 0
@@ -8382,6 +9659,12 @@
             "description_kind": "plain",
             "optional": true,
             "type": "string"
+          },
+          "display_on_consent_screen": {
+            "computed": true,
+            "description_kind": "plain",
+            "optional": true,
+            "type": "bool"
           },
           "extra_config": {
             "description_kind": "plain",
@@ -8408,8 +9691,16 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -8431,6 +9722,12 @@
             "description_kind": "plain",
             "required": true,
             "type": "string"
+          },
+          "allow_admin_role_mapping": {
+            "description": "Allow identity provider mappers to grant administrative roles, either directly or through group membership. Requires Keycloak 26.8 or later, and the manage-realm permission to enable.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "bool"
           },
           "authenticate_by_default": {
             "description": "Enable/disable authenticate users by default.",
@@ -8607,9 +9904,17 @@
             "type": "string"
           },
           "realm": {
+            "computed": true,
             "description": "Realm Name",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "signature_algorithm": {
@@ -8726,8 +10031,16 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "saml_attribute_name": {
@@ -8780,8 +10093,16 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "saml_attribute_name": {
@@ -8818,6 +10139,12 @@
             "description_kind": "plain",
             "required": true,
             "type": "string"
+          },
+          "allow_admin_role_mapping": {
+            "description": "Allow identity provider mappers to grant administrative roles, either directly or through group membership. Requires Keycloak 26.8 or later, and the manage-realm permission to enable.",
+            "description_kind": "plain",
+            "optional": true,
+            "type": "bool"
           },
           "authenticate_by_default": {
             "description": "Enable/disable authenticate users by default.",
@@ -8916,9 +10243,17 @@
             "type": "string"
           },
           "realm": {
+            "computed": true,
             "description": "Realm Name",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "store_token": {
@@ -8998,8 +10333,16 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "required_actions": {
@@ -9102,8 +10445,16 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "user_id": {
@@ -9131,8 +10482,16 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "role_ids": {
@@ -9183,9 +10542,17 @@
             "type": "string"
           },
           "realm": {
+            "computed": true,
             "description": "Realm Name",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "template": {
@@ -9248,8 +10615,16 @@
             ]
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "scopes": {
@@ -9286,8 +10661,16 @@
             "type": "string"
           },
           "realm_id": {
+            "computed": true,
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           }
         },
@@ -9499,9 +10882,17 @@
             "type": "string"
           },
           "realm": {
+            "computed": true,
             "description": "The realm this workflow belongs to.",
             "description_kind": "plain",
-            "required": true,
+            "optional": true,
+            "type": "string"
+          },
+          "realm_internal_id": {
+            "computed": true,
+            "description": "The internal id of the realm, as an alternative to realm_id. Unlike the realm name, it does not change when the realm is renamed.",
+            "description_kind": "plain",
+            "optional": true,
             "type": "string"
           },
           "restart_in_progress": {
@@ -9607,5 +10998,5 @@
     }
   },
   "source": "keycloak/keycloak",
-  "version": "5.10.0"
+  "version": "5.12.0"
 }
