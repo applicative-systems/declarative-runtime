@@ -192,18 +192,26 @@ in
             sleep 2
           done
 
-          # saved credential pair exists -- probe it against the token
-          # endpoint. valid means already-bootstrapped; otherwise the
-          # secret has been rotated server-side and we fall through to
-          # re-fetch the current one (same client, same id).
+          # saved credential pair exists -- probe it against the admin API,
+          # which is what the reconciler needs. a token alone proves nothing:
+          # keycloak >= 26.8.2 issues one to a client without the
+          # `kc-admin-api` scope, and the admin API then answers 401. on any
+          # failure (rotated secret, missing scope) fall through and repair
+          # the existing client (same client, same id).
           if [ -s "$client_id_file" ] && [ -s "$client_secret_file" ]; then
             saved_id="$(cat "$client_id_file")"
             saved_secret="$(cat "$client_secret_file")"
-            if curl -fsS -o /dev/null -X POST \
+            saved_token="$(curl -fsS -X POST \
                  ${lib.escapeShellArg "${cfg.baseUrl}/realms/master/protocol/openid-connect/token"} \
                  --data-urlencode 'grant_type=client_credentials' \
                  --data-urlencode "client_id=$saved_id" \
-                 --data-urlencode "client_secret=$saved_secret"; then
+                 --data-urlencode "client_secret=$saved_secret" \
+                 | jq -r '.access_token // empty')" || saved_token=""
+            # the token goes in through stdin, to stay out of the process list.
+            if [ -n "$saved_token" ] \
+              && printf 'header = "Authorization: Bearer %s"\n' "$saved_token" \
+                | curl -fsS -o /dev/null --config - \
+                  ${lib.escapeShellArg "${cfg.baseUrl}/admin/serverinfo"}; then
               exit 0
             fi
             echo "saved service-account credentials no longer accepted; refreshing from keycloak admin." >&2
@@ -242,6 +250,18 @@ in
           kcadm.sh add-roles -r master \
             --uid "$sa_uid" \
             --rolename admin
+
+          # keycloak >= 26.8.2 only accepts admin API tokens that carry the
+          # built-in `kc-admin-api` client scope. older versions have no such
+          # scope and need none. re-assigning it is a no-op.
+          admin_scope_id="$(kcadm.sh get client-scopes -r master \
+            | jq -r '.[] | select(.name == "kc-admin-api") | .id')"
+          if [ -n "$admin_scope_id" ]; then
+            kcadm.sh update -r master \
+              "clients/$client_uuid/default-client-scopes/$admin_scope_id" \
+              -n -s realm=master \
+              -s "client=$client_uuid" -s "clientScopeId=$admin_scope_id"
+          fi
 
           client_secret="$(kcadm.sh get clients/$client_uuid/client-secret -r master \
             | jq -r .value)"

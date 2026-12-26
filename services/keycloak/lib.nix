@@ -203,7 +203,14 @@ let
   #   refs         parent links resolved to references against managed siblings
   #   description  replaces the generated description, only to add a fact
   generated = tfSchema.mkResourceTypes {
-    unsupported = { };
+    # new in provider 5.11/5.12, not modelled yet.
+    unsupported = {
+      authentication_execution_requirement = "new in provider 5.11/5.12, not modelled yet";
+      client_scope_assignments = "new in provider 5.11/5.12, not modelled yet";
+      organization_admin_permissions = "new in provider 5.11/5.12, not modelled yet";
+      realm_keystore_custom = "new in provider 5.11/5.12, not modelled yet";
+      realm_keystore_ecdh_generated = "new in provider 5.11/5.12, not modelled yet";
+    };
     schema = import ./schema.nix;
     inherit provider runtimePrefix;
     source = providerSource;
